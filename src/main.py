@@ -321,6 +321,22 @@ def main():
         print(f"📄 Текстовий звіт збережено: {txt_path}")
     except Exception as e:
         print(f"❌ Помилка при збереженні текстового звіту: {e}")
+    
+    # Автоматичне оновлення порівняльної таблиці
+    if COMPARISON_AVAILABLE:
+        try:
+            print("\n🔄 Оновлення порівняльної таблиці...")
+            books = load_books_from_output(output_dir)
+            if books:
+                rankings = calculate_rankings(books)
+                comparison_path = os.path.join(output_dir, "Порівняльна таблиця.txt")
+                generate_comparison_table(books, rankings, comparison_path)
+                print(f"✅ Порівняльна таблиця оновлена")
+            else:
+                print("ℹ️  Порівняльна таблиця не оновлена (не знайдено книг для порівняння)")
+        except Exception as e:
+            print(f"⚠️  Помилка при оновленні порівняльної таблиці: {e}")
+            print("   (основний аналіз завершено успішно)")
 
 
 if __name__ == '__main__':
